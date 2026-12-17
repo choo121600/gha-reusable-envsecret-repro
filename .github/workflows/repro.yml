@@ -1,0 +1,22 @@
+on: workflow_dispatch
+jobs:
+  D_direct_env_job:
+    runs-on: ubuntu-latest
+    environment: test-env
+    steps:
+      - name: check
+        env:
+          V: ${{ secrets.FOO }}
+        run: |
+          if [ -z "$V" ]; then echo "RESULT=EMPTY"; elif [ "$V" = "env-value-123" ]; then echo "RESULT=ENV_VALUE"; else echo "RESULT=OTHER len=${#V}"; fi
+  A_nodecl_nopass:
+    uses: ./.github/workflows/reusable-nodecl.yml
+  B_decl_opt_pass:
+    uses: ./.github/workflows/reusable-decl-opt.yml
+    secrets:
+      FOO: ${{ secrets.FOO }}
+  F_decl_opt_nopass:
+    uses: ./.github/workflows/reusable-decl-opt.yml
+  E_nodecl_inherit:
+    uses: ./.github/workflows/reusable-nodecl.yml
+    secrets: inherit

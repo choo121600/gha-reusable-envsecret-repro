@@ -1,0 +1,6 @@
+on: workflow_dispatch
+jobs:
+  C_decl_req_pass_empty:
+    uses: ./.github/workflows/reusable-decl-req.yml
+    secrets:
+      FOO: ${{ secrets.FOO }}
